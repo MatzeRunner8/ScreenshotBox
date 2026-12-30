@@ -14,9 +14,9 @@ Deutsch: [README.de.md](README.de.md)
 
 | File | Contents | Requires |
 |---|---|---|
-| `ScreenshotBox.exe` | pictures and video, about 38 MB | nothing |
+| `ScreenshotBox.exe` | pictures and video, about 36 MB | nothing |
 | `ScreenshotBox-NET.exe` | the same, 0.6 MB | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64) |
-| `ScreenShotBoxPIC.exe` | pictures only, about 38 MB | nothing |
+| `ScreenShotBoxPIC.exe` | pictures only, about 36 MB | nothing |
 | `ScreenShotBoxPIC-NET.exe` | pictures only, 0.6 MB | .NET 10 Desktop Runtime (x64) |
 
 The files are not signed, so Windows may warn at the first start. SHA-256 checksums are listed with each release.

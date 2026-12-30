@@ -14,9 +14,9 @@ English: [README.md](README.md)
 
 | Datei | Inhalt | Voraussetzung |
 |---|---|---|
-| `ScreenshotBox.exe` | Bilder und Video, etwa 38 MB | keine |
+| `ScreenshotBox.exe` | Bilder und Video, etwa 36 MB | keine |
 | `ScreenshotBox-NET.exe` | dasselbe, 0,6 MB | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64) |
-| `ScreenShotBoxPIC.exe` | nur Bilder, etwa 38 MB | keine |
+| `ScreenShotBoxPIC.exe` | nur Bilder, etwa 36 MB | keine |
 | `ScreenShotBoxPIC-NET.exe` | nur Bilder, 0,6 MB | .NET 10 Desktop Runtime (x64) |
 
 Die Dateien sind nicht signiert, deshalb warnt Windows eventuell beim ersten Start. Die SHA-256-Prüfsummen stehen bei jedem Release.
