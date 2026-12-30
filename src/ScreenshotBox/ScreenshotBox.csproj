@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ScreenshotBox</AssemblyName>
+    <!-- PicOnly=true: Fassung ScreenShotBoxPIC nur für Bilder, ohne Bildschirmvideo. -->
+    <AssemblyName Condition="'$(PicOnly)' == 'true'">ScreenShotBoxPIC</AssemblyName>
+    <Product Condition="'$(PicOnly)' == 'true'">ScreenShotBoxPIC</Product>
+    <DefineConstants Condition="'$(PicOnly)' == 'true'">$(DefineConstants);PICONLY</DefineConstants>
+    <RootNamespace>ScreenshotBox</RootNamespace>
+    <ApplicationIcon Condition="'$(PicOnly)' != 'true'">app.ico</ApplicationIcon>
+    <ApplicationIcon Condition="'$(PicOnly)' == 'true'">app-pic.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>ScreenshotBox.Program</StartupObject>
+    <Product Condition="'$(PicOnly)' != 'true'">ScreenshotBox</Product>
+    <Company>justbox</Company>
+    <NoWarn>$(NoWarn);WPF0001;CA1416</NoWarn>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <!-- Kleinere .exe: ungenutzte Teile von .NET weglassen. „partial“ kürzt nur Bibliotheken, die dafür ausgelegt sind;
+       WPF selbst bleibt ganz. Was WPF erst zur Laufzeit per Namen lädt, wird ausdrücklich behalten. -->
+  <PropertyGroup Condition="'$(PublishTrimmed)' == 'true'">
+    <TrimMode>partial</TrimMode>
+    <_SuppressWpfTrimError>true</_SuppressWpfTrimError>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PublishTrimmed)' == 'true'">
+    <TrimmerRootAssembly Include="PresentationFramework.Fluent" />
+    <TrimmerRootAssembly Include="PresentationFramework.Aero2" />
+    <TrimmerRootAssembly Include="PresentationFramework.Aero" />
+    <TrimmerRootAssembly Include="PresentationFramework.Classic" />
+    <TrimmerRootAssembly Include="Accessibility" />
+    <TrimmerRootAssembly Include="UIAutomationTypes" />
+    <TrimmerRootAssembly Include="UIAutomationProvider" />
+    <TrimmerRootAssembly Include="UIAutomationClient" />
+    <TrimmerRootAssembly Include="UIAutomationClientSideProviders" />
+    <TrimmerRootAssembly Include="System.Xaml" />
+    <TrimmerRootAssembly Include="ScreenshotBox.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScreenshotBox.Core/ScreenshotBox.Core.csproj" />
+    <!-- Das Symbol im Infobereich lädt immer „app.ico“; die PIC-Fassung legt dort ihr eigenes Icon ab. -->
+    <None Remove="app-pic.ico" />
+    <EmbeddedResource Condition="'$(PicOnly)' != 'true'" Include="app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Condition="'$(PicOnly)' == 'true'" Include="app-pic.ico" LogicalName="app.ico" />
+  </ItemGroup>
+</Project>

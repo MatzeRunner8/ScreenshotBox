@@ -1,0 +1,8 @@
+# Build und Pakete
+build/
+dist/
+bin/
+obj/
+.DS_Store
+# Interne Notizen
+docs/RE-NOTES.md

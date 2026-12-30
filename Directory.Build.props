@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Sonst steht der lokale Ordner (mit Benutzername) als Pfad der Debug-Datei in den veröffentlichten Programmen. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/ScreenshotBox/</PathMap>
+  </PropertyGroup>
+</Project>
